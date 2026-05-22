@@ -27,10 +27,7 @@ async function uploadFile(file: File): Promise<void> {
   formData.append('image', file);
 
   try {
-    const response = await fetch('/upload', {
-      method: 'POST',
-      body: formData,
-    });
+    const response = await fetch('/upload', { method: 'POST', body: formData } as any);
 
     if (!response.ok) {
       throw new Error('Upload failed');
