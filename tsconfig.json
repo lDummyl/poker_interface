@@ -10,5 +10,5 @@
     "skipLibCheck": true
   },
   "include": ["server.ts"],
-  "exclude": ["public"]
+  "exclude": ["public", "public-src"]
 }

@@ -51,22 +51,6 @@ app.post('/upload', upload.single('image'), (req, res) => {
   });
 });
 
-app.delete('/delete/:filename', (req, res) => {
-  const filePath = path.join(uploadsDir, req.params.filename);
-  if (fs.existsSync(filePath)) {
-    fs.unlinkSync(filePath);
-    res.json({ ok: true });
-  } else {
-    res.status(404).json({ error: 'File not found' });
-  }
-});
-
-app.get('/images', (_req, res) => {
-  const files = fs.readdirSync(uploadsDir)
-    .filter(f => /\.(jpg|jpeg|png|gif|webp)$/i.test(f))
-    .map(f => ({ filename: f, path: '/uploads/' + f }));
-  res.json(files);
-});
 
 app.listen(PORT, () => {
   console.log(`Poker table server running at http://localhost:${PORT}`);
